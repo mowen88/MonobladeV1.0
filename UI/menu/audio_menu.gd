@@ -29,7 +29,7 @@ func _ready() -> void:
 		slider.value_changed.connect(_on_slider_changed.bind(bus_name))
 
 	# 4. Handle other buttons
-	$BackButton.pressed.connect(func(): back_requested.emit())
+	$DoneButton.pressed.connect(func(): back_requested.emit())
 	$ResetDefaultsButton.pressed.connect(_on_reset_defaults_requested)
 
 func _on_reset_defaults_requested() -> void:

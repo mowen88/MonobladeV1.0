@@ -25,6 +25,9 @@ var underline_height = 1.0
 
 func _ready() -> void:
 	
+	# Feed the unpause through to world state from pause menu
+	menu_manager.pause_menu.unpause_requested.connect(_on_menu_manager_unpause_requested)
+	
 	_setup_header_focus_neighbors()
 	
 	InputManager.mouse_mode_enabled.connect(_sync_tab_mouse_filter)
@@ -49,6 +52,9 @@ func _ready() -> void:
 	# Initialize the menu manager ONCE right here when the overlay loads
 	if menu_manager:
 		menu_manager.initialize_menu("PauseMenu")
+
+func _on_menu_manager_unpause_requested() -> void:
+	unpause_requested.emit()
 	
 func _setup_header_focus_neighbors() -> void:
 	var system_btn := tab_header_bar.get_node_or_null("SystemButton") as Control

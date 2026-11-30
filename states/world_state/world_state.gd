@@ -48,7 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if InputManager.cutscene_lock:
 		return
 
-	if event.is_action_pressed("ui_cancel"): # Press Escape fallback for unpause
+	if event.is_action_pressed("Pause"):
 		_toggle_game_pause()
 				
 func _toggle_collect_ability_pause() -> void:
@@ -102,7 +102,7 @@ func _on_room_change_requested(room_scene:PackedScene, target_spawn_id:int) -> v
 			child.queue_free()
 		
 		_load_room(room_scene, target_spawn_id),
-		0.2, 0.2, "grid", "grid"
+		0.2, 0.2, "fade", "fade"
 	)
 
 func _load_room(room_scene: PackedScene, spawn_id: int) -> void:

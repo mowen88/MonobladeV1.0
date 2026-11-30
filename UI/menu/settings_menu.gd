@@ -1,21 +1,19 @@
 extends VBoxContainer
 
 signal gameplay_requested
-signal language_requested
+signal display_requested
 signal controls_requested
 signal audio_requested
 signal back_requested
 
 func _ready() -> void:
 	
-	InputManager.controller_connection_changed.connect(func(_connected):_update_controller_button())
-	_update_controller_button()
+	#InputManager.controller_connection_changed.connect(func(_connected):_update_controller_button())
+	#_update_controller_button()
 	
 	for child in get_children():
 		if child is Button:
-			
 			child.pressed.connect(_on_button_pressed.bind(child.name))
-			#child.focus_mode = Control.FOCUS_NONE
 
 func _update_controller_button() -> void:
 	
@@ -34,8 +32,8 @@ func _on_button_pressed(button_name: String) -> void:
 			audio_requested.emit()
 		"GameplayButton": 
 			gameplay_requested.emit()
-		"LanguageButton": 
-			language_requested.emit()
+		"DisplayButton": 
+			display_requested.emit()
 		"ControlsButton": 
 			controls_requested.emit()
 		"BackButton":

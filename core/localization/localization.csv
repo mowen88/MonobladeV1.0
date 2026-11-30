@@ -17,12 +17,15 @@ MENU_JUMP,Jump,,Sauter,Saltar,Springen
 MENU_ATTACK,Attack,,Attaquer,Atacar,Angreifen
 MENU_ROLL,Roll,Turlanie,Roulade,Rodar,Rolle
 MENU_SPECIAL,Special,,SpÔøΩcial,Especial,Spezial
-MENU_MAP,,,,,
+MENU_MAP,Map,Mapa,Carte,Mapa,Karte
 MENU_HEAL,Heal,Leczenie,Soigner,Curar,Heilen
 MENU_RESET_DEFAULTS,Reset Defaults,,RÔøΩinitialiser,Restablecer,Standardwerte
 MENU_BACK,Back,Powr√≥t,Retour,Atr√°s,Zur√ºck
+MENU_DONE,Done,Gotowe,Valider,Listo,Fertig
 MENU_AUDIO,Audio,D≈Çwi≈Çk,Audio,Audio,Audio
+MENU_RESUME,Resume,WznÛw,Reprendre,Reanudar,Fortsetzen
 MENU_CONTROLS,Controls,Sterowanie,Comandes,Controles,Steuerung
+MENU_DISPLAY,Display,Wyswietlanie,Affichage,Pantalla,Anzeige
 MENU_LANGUAGE,Language,J≈Çzyk,Langue,Idioma,Sprache
 MENU_GAMEPLAY,Gameplay,Rozgrywka,Jeu,Jugabilidad,Gameplay
 MENU_MASTER_VOL,Master Volume,G?o g≈Ç√≥wna,Volume principal,Volumen principal,Gesamtlautst√§rke
@@ -41,3 +44,16 @@ MAP_TAB,Map,Mapa,Carte,Mapa,Karte
 INVENTORY_TAB,Inventory,Ekwipunek,Inventaire,Inventario,Inventar
 QUESTS_TAB,Quests,Zadania,Qu√™tes,Misiones,Quests
 SYSTEM_TAB,System,System,Syst√®me,Sistema,System
+GAMEPAD_Up,Up,GÛra,Haut,Arriba,Oben
+GAMEPAD_Down,Down,DÛ?,Bas,Abajo,Unten
+GAMEPAD_Left,Left,Lewo,Gauche,Izquierda,Links
+GAMEPAD_Right,Right,Prawo,Droite,Derecha,Rechts
+GAMEPAD_LS Up,LS Up,LS GÛra,SG Haut,SI Arriba,LS Oben
+GAMEPAD_LS Down,LS Down,LS DÛ?,SG Bas,SI Abajo,LS Unten
+GAMEPAD_LS Left,LS Left,LS Lewo,SG Gauche,SI Izquierda,LS Links
+GAMEPAD_LS Right,LS Right,LS Prawo,SG Droite,SI Derecha,LS Rechts
+GAMEPAD_RS Up,RS Up,RS GÛra,SD Haut,SD Arriba,RS Oben
+GAMEPAD_RS Down,RS Down,RS DÛ?,SD Bas,SD Abajo,RS Unten
+GAMEPAD_RS Left,RS Left,RS Lewo,SD Gauche,SD Izquierda,RS Links
+GAMEPAD_RS Right,RS Right,RS Prawo,SD Droite,SD Derecha,RS Rechts
+UNASSIGNED,Unassigned,Nieprzypisane,None assignÈ,Sin asignar,Nicht belegt

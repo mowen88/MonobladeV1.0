@@ -21,12 +21,6 @@ shader = ExtResource("7_731cl")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t7mqc"]
 size = Vector2(40, 56)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_s5aot"]
-resource_local_to_scene = true
-shader = ExtResource("5_lrovk")
-shader_parameter/flash_active = false
-shader_parameter/flash_color = Color(1, 1, 1, 1)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_731cl"]
 resource_local_to_scene = true
 shader = ExtResource("5_lrovk")
@@ -58,6 +52,12 @@ shader_parameter/flash_active = false
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_knwst"]
+resource_local_to_scene = true
+shader = ExtResource("5_lrovk")
+shader_parameter/flash_active = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nuk5d"]
 resource_local_to_scene = true
 shader = ExtResource("5_lrovk")
 shader_parameter/flash_active = false
@@ -131,7 +131,7 @@ region = Rect2(32, 0, 16, 10)
 atlas = ExtResource("9_731cl")
 region = Rect2(16, 0, 16, 10)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_nuk5d"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_pb67v"]
 resource_local_to_scene = true
 animations = [{
 "frames": [{
@@ -156,7 +156,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0h0qt")
 }],
-"loop": false,
+"loop": 0,
 "name": &"breaking",
 "speed": 18.0
 }, {
@@ -182,7 +182,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6b33q")
 }],
-"loop": false,
+"loop": 0,
 "name": &"returning",
 "speed": 18.0
 }, {
@@ -196,12 +196,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_griq5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"shaking",
 "speed": 18.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pb67v"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30ay1"]
 resource_local_to_scene = true
 size = Vector2(16, 8)
 
@@ -230,7 +230,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0h0qt")
 }],
-"loop": false,
+"loop": 0,
 "name": &"breaking",
 "speed": 18.0
 }, {
@@ -256,7 +256,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6b33q")
 }],
-"loop": false,
+"loop": 0,
 "name": &"returning",
 "speed": 18.0
 }, {
@@ -270,7 +270,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_griq5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"shaking",
 "speed": 18.0
 }]
@@ -282,15 +282,15 @@ size = Vector2(16, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oiwx5"]
 size = Vector2(16, 9)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_30ay1"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rqw6"]
 resource_local_to_scene = true
 size = Vector2(32, 64)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rqw6"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bruir"]
 resource_local_to_scene = true
 size = Vector2(48, 48)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bruir"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_juj2j"]
 resource_local_to_scene = true
 size = Vector2(32, 56)
 
@@ -400,34 +400,34 @@ position = Vector2(260, 60)
 position = Vector2(260, 60)
 
 [node name="Bush" parent="Destructibles" index="0" unique_id=706351147 instance=ExtResource("4_kxucd")]
-material = SubResource("ShaderMaterial_s5aot")
+material = SubResource("ShaderMaterial_731cl")
 position = Vector2(136, 26)
 
 [node name="Bush2" parent="Destructibles" index="1" unique_id=728165885 instance=ExtResource("4_kxucd")]
-material = SubResource("ShaderMaterial_731cl")
+material = SubResource("ShaderMaterial_33653")
 position = Vector2(155, 26)
 
 [node name="AnimatedSprite2D" parent="Destructibles/Bush2" index="0" unique_id=177856894]
 flip_h = true
 
 [node name="Bush3" parent="Destructibles" index="2" unique_id=1118628196 instance=ExtResource("4_kxucd")]
-material = SubResource("ShaderMaterial_33653")
+material = SubResource("ShaderMaterial_a2gpo")
 position = Vector2(168, 26)
 
 [node name="Bush4" parent="Destructibles" index="3" unique_id=1989416586 instance=ExtResource("4_kxucd")]
-material = SubResource("ShaderMaterial_a2gpo")
+material = SubResource("ShaderMaterial_00ua2")
 position = Vector2(175, 26)
 
 [node name="Bush5" parent="Destructibles" index="4" unique_id=802669373 instance=ExtResource("4_kxucd")]
-material = SubResource("ShaderMaterial_00ua2")
+material = SubResource("ShaderMaterial_5knyr")
 position = Vector2(84, 26)
 
 [node name="Bush6" parent="Destructibles" index="5" unique_id=1463685042 instance=ExtResource("4_kxucd")]
-material = SubResource("ShaderMaterial_5knyr")
+material = SubResource("ShaderMaterial_knwst")
 position = Vector2(57, 26)
 
 [node name="Bush7" parent="Destructibles" index="6" unique_id=628251889 instance=ExtResource("4_kxucd")]
-material = SubResource("ShaderMaterial_knwst")
+material = SubResource("ShaderMaterial_nuk5d")
 position = Vector2(66, 26)
 
 [node name="AnimatedSprite2D" parent="Destructibles/Bush7" index="0" unique_id=177856894]
@@ -449,10 +449,10 @@ position = Vector2(260, 60)
 position = Vector2(-128, 4)
 
 [node name="AnimatedSprite2D" parent="Platforms/DisappearingPlatformGroup/Platform1" parent_id_path=PackedInt32Array(520227805, 986976773) index="0" unique_id=343587440]
-sprite_frames = SubResource("SpriteFrames_nuk5d")
+sprite_frames = SubResource("SpriteFrames_pb67v")
 
 [node name="CollisionShape2D" parent="Platforms/DisappearingPlatformGroup/Platform1" parent_id_path=PackedInt32Array(520227805, 986976773) index="1" unique_id=1006470669]
-shape = SubResource("RectangleShape2D_pb67v")
+shape = SubResource("RectangleShape2D_30ay1")
 
 [node name="Platform2" type="StaticBody2D" parent="Platforms/DisappearingPlatformGroup" index="2" unique_id=492204025]
 position = Vector2(-16, 0)
@@ -560,7 +560,7 @@ target_room_path = "uid://c2v2w4v0uqdr5"
 
 [node name="CollisionShape2D" parent="RoomExits/RoomExit" index="0" unique_id=519681351]
 position = Vector2(0, 4)
-shape = SubResource("RectangleShape2D_30ay1")
+shape = SubResource("RectangleShape2D_3rqw6")
 
 [node name="RoomExit2" parent="RoomExits" index="1" unique_id=236050036 instance=ExtResource("3_er4tc")]
 position = Vector2(299, 4)
@@ -571,7 +571,7 @@ target_room_path = "uid://d0xlr5oc1fkqt"
 
 [node name="CollisionShape2D" parent="RoomExits/RoomExit2" index="0" unique_id=519681351]
 position = Vector2(-427, 84)
-shape = SubResource("RectangleShape2D_3rqw6")
+shape = SubResource("RectangleShape2D_bruir")
 
 [node name="RoomExit3" parent="RoomExits" index="2" unique_id=1263021935 instance=ExtResource("3_er4tc")]
 position = Vector2(-276, -12)
@@ -579,7 +579,7 @@ exit_id = 3
 target_room_path = "uid://d0xlr5oc1fkqt"
 
 [node name="CollisionShape2D" parent="RoomExits/RoomExit3" index="0" unique_id=519681351]
-shape = SubResource("RectangleShape2D_bruir")
+shape = SubResource("RectangleShape2D_juj2j")
 
 [node name="Doors" parent="." index="18" unique_id=1649377259]
 position = Vector2(260, 60)

@@ -2,12 +2,18 @@
 
 [ext_resource type="Script" uid="uid://cgjmjiw0hmjjk" path="res://UI/menu/input_binding_scenes/controller_map_scene.gd" id="1_21sq6"]
 [ext_resource type="Theme" uid="uid://bibbrrx3ud3nw" path="res://UI/ui_theme.tres" id="2_j3rfx"]
+[ext_resource type="AudioStream" uid="uid://citx3e07qf0e3" path="res://UI/menu/audio/short_button_sound.wav" id="2_umea0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3ohh"]
-bg_color = Color(0.6, 0.22352941, 0.6, 1)
+bg_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hakrr"]
+bg_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
 
 [node name="ControllerMapScene" type="CanvasLayer" unique_id=322445668]
+layer = 200
 script = ExtResource("1_21sq6")
+reset_sound = ExtResource("2_umea0")
 
 [node name="Control" type="Control" parent="." unique_id=1965363509]
 layout_mode = 3
@@ -19,7 +25,7 @@ grow_vertical = 2
 theme = ExtResource("2_j3rfx")
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=1508108511]
-custom_minimum_size = Vector2(220, 110)
+custom_minimum_size = Vector2(234, 129)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -32,7 +38,26 @@ offset_right = 110.0
 offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.29803923, 0.23921569, 0.34117648, 1)
+color = Color(0, 0, 0, 0.9411765)
+
+[node name="TooltipLabel" type="Label" parent="Control/ColorRect" unique_id=197155590]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -7.0
+offset_right = -3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_c3ohh")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hakrr")
+text = "MENU_TOOLTIP_CONTROLLER"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="KeyboardMenu" type="VBoxContainer" parent="Control" unique_id=1440622199]
 layout_mode = 1
@@ -122,6 +147,22 @@ size_flags_horizontal = 3
 layout_mode = 2
 text = "MENU_RIGHT"
 
+[node name="Row5" type="HBoxContainer" parent="Control/KeyboardMenu/HBoxContainer/Column1" unique_id=1108505224]
+layout_mode = 2
+
+[node name="MapLabel" type="Label" parent="Control/KeyboardMenu/HBoxContainer/Column1/Row5" unique_id=1989152748]
+layout_mode = 2
+text = "MENU_MAP"
+
+[node name="Spacer" type="Control" parent="Control/KeyboardMenu/HBoxContainer/Column1/Row5" unique_id=1211865874]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MapButton" type="Button" parent="Control/KeyboardMenu/HBoxContainer/Column1/Row5" unique_id=1694586332]
+layout_mode = 2
+text = "MENU_MAP"
+
 [node name="Column2" type="VBoxContainer" parent="Control/KeyboardMenu/HBoxContainer" unique_id=366647842]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
@@ -161,54 +202,62 @@ text = "MENU_ATTACK"
 [node name="Row3" type="HBoxContainer" parent="Control/KeyboardMenu/HBoxContainer/Column2" unique_id=710543660]
 layout_mode = 2
 
-[node name="SpecialLabel" type="Label" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row3" unique_id=1823457679]
+[node name="RollLabel" type="Label" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row3" unique_id=1823457679]
 layout_mode = 2
-text = "MENU_SPECIAL"
+text = "MENU_ROLL"
 
 [node name="Spacer" type="Control" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row3" unique_id=2066611417]
 custom_minimum_size = Vector2(8, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SpecialButton" type="Button" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row3" unique_id=1006659338]
+[node name="RollButton" type="Button" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row3" unique_id=1006659338]
 layout_mode = 2
-text = "MENU_SPECIAL"
+text = "MENU_ROLL"
 
 [node name="Row4" type="HBoxContainer" parent="Control/KeyboardMenu/HBoxContainer/Column2" unique_id=1404797159]
 layout_mode = 2
 
-[node name="PauseLabel" type="Label" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row4" unique_id=1820687742]
+[node name="SpecialLabel" type="Label" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row4" unique_id=1820687742]
 layout_mode = 2
-text = "MENU_PAUSE"
+text = "MENU_SPECIAL"
 
 [node name="Spacer" type="Control" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row4" unique_id=1260246625]
 custom_minimum_size = Vector2(8, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PauseButton" type="Button" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row4" unique_id=1550594017]
+[node name="SpecialButton" type="Button" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row4" unique_id=1550594017]
 layout_mode = 2
-text = "MENU_PAUSE"
+text = "MENU_SPECIAL"
+
+[node name="Row5" type="HBoxContainer" parent="Control/KeyboardMenu/HBoxContainer/Column2" unique_id=1080321750]
+layout_mode = 2
+
+[node name="HealLabel" type="Label" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row5" unique_id=1883532053]
+layout_mode = 2
+text = "MENU_HEAL"
+
+[node name="Spacer" type="Control" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row5" unique_id=493410984]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HealButton" type="Button" parent="Control/KeyboardMenu/HBoxContainer/Column2/Row5" unique_id=1976329259]
+layout_mode = 2
+text = "MENU_HEAL"
 
 [node name="BackButtonSpacer" type="Control" parent="Control/KeyboardMenu" unique_id=1845125852]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
+[node name="ResetDefaultsButton" type="Button" parent="Control/KeyboardMenu" unique_id=91810485]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_j3rfx")
+text = "MENU_RESET_DEFAULTS"
+
 [node name="BackButton" type="Button" parent="Control/KeyboardMenu" unique_id=2011371650]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "MENU_BACK"
-
-[node name="TooltipLabel" type="Label" parent="Control" unique_id=197155590]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -7.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_c3ohh")
-text = "MENU_TOOLTIP_CONTROLLER"
-horizontal_alignment = 1
-vertical_alignment = 1

@@ -43,6 +43,8 @@ const KEY_LABEL_OVERRIDES := {
 	\"Kp Add\": \"Num+\",
 	\"Kp Subtract\": \"Num-\",
 	\"Kp Divide\": \"Num/\",
+	\"BracketRight\": \"]\",
+	\"BracketLeft\": \"[\"
 }
 
 func _format_input_event_label(ev: InputEvent) -> String:
@@ -178,7 +180,7 @@ func _update_button_text_for_action(btn: Button) -> void:
 		if events.size() > 0:
 			btn.text = _format_input_event_label(events[0])
 		else:
-			btn.text = \"Unassigned\"
+			btn.text = tr(\"UNASSIGNED\")
 			
 func _on_button_pressed(btn: Button) -> void:
 	
@@ -195,6 +197,8 @@ func _on_button_pressed(btn: Button) -> void:
 		
 
 func _input(event: InputEvent) -> void:
+
+	
 	if remapping_button == null:
 		return
 

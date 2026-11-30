@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://4pkurv04jj71"]
+
+[ext_resource type="Texture2D" uid="uid://bvscnqptjwx23" path="res://UI/menu/elements/left_button.png" id="1_ettjm"]
+[ext_resource type="Texture2D" uid="uid://dvccfw28axhfx" path="res://UI/menu/elements/left_button_pressed.png" id="2_vek0l"]
+[ext_resource type="Theme" uid="uid://bibbrrx3ud3nw" path="res://UI/ui_theme.tres" id="3_0v0ah"]
+[ext_resource type="Texture2D" uid="uid://cro0vswc6lfda" path="res://UI/menu/elements/right_button.png" id="3_sethf"]
+[ext_resource type="Texture2D" uid="uid://ea4lteriu2vh" path="res://UI/menu/elements/right_button_pressed.png" id="4_pcnaf"]
+
+[node name="SettingsRowScene" type="HBoxContainer" unique_id=891974801]
+custom_minimum_size = Vector2(110, 11)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -165.0
+offset_bottom = -125.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="LeftButton" type="TextureButton" parent="." unique_id=3936252]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("3_0v0ah")
+texture_normal = ExtResource("1_ettjm")
+texture_pressed = ExtResource("2_vek0l")
+texture_hover = ExtResource("2_vek0l")
+
+[node name="Label" type="Label" parent="." unique_id=863814823]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_0v0ah")
+text = "placeholder"
+horizontal_alignment = 1
+
+[node name="RightButton" type="TextureButton" parent="." unique_id=471831921]
+layout_mode = 2
+size_flags_horizontal = 8
+theme = ExtResource("3_0v0ah")
+texture_normal = ExtResource("3_sethf")
+texture_pressed = ExtResource("4_pcnaf")
+texture_hover = ExtResource("4_pcnaf")

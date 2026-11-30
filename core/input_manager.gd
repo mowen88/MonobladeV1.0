@@ -73,6 +73,12 @@ var using_mouse: bool = true:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if using_mouse else Input.MOUSE_MODE_HIDDEN
 		mouse_mode_enabled.emit(using_mouse)
 
+func _ready() -> void:
+	using_mouse = not has_controller
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+	_update_controller_state()
+	
+
 func _input(event: InputEvent) -> void:
 	# Instantly drop any joypad event that doesn't belong to our active Player 1 device
 	if (event is InputEventJoypadButton or event is InputEventJoypadMotion) and event.device != active_controller_id:

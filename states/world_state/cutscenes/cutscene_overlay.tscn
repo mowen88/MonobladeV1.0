@@ -88,9 +88,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -40.0
-offset_top = 120.0
+offset_top = 135.0
 offset_right = 40.0
-offset_bottom = 136.0
+offset_bottom = 151.0
 grow_horizontal = 2
 theme_override_constants/separation = 20
 

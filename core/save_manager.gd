@@ -106,9 +106,10 @@ func save_input_mappings() -> void:
 	print_rich("[color=green]SAVE SYSTEM: Input mappings saved to disk.[/color]")
 
 func _load_input_mappings() -> void:
+	
 	if not SETTINGS_DATA.has("Keybindings") or SETTINGS_DATA["Keybindings"].is_empty():
 		return
-
+	
 	var keybindings: Dictionary = SETTINGS_DATA["Keybindings"]
 	for action in keybindings:
 		if not InputMap.has_action(action):
@@ -144,6 +145,8 @@ func _load_input_mappings() -> void:
 
 			if new_event:
 				InputMap.action_add_event(action, new_event)
+				if new_event is InputEventJoypadButton or new_event is InputEventJoypadMotion:
+					print("DEBUG LOAD PAD -> action: ", action, " | event: ", new_event)
 
 	print_rich("[color=green]SAVE SYSTEM: Input mappings successfully loaded & applied.[/color]")
 	

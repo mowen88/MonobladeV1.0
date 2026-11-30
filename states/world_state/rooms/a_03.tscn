@@ -24,6 +24,12 @@ shader = ExtResource("9_4mp4e")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1232e"]
 size = Vector2(32, 112)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fhmho"]
+resource_local_to_scene = true
+shader = ExtResource("4_1wx30")
+shader_parameter/flash_active = false
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4mp4e"]
 resource_local_to_scene = true
 shader = ExtResource("4_1wx30")
@@ -37,12 +43,6 @@ shader_parameter/flash_active = false
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_is13u"]
-resource_local_to_scene = true
-shader = ExtResource("4_1wx30")
-shader_parameter/flash_active = false
-shader_parameter/flash_color = Color(1, 1, 1, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_q5krc"]
 resource_local_to_scene = true
 shader = ExtResource("4_1wx30")
 shader_parameter/flash_active = false
@@ -196,22 +196,22 @@ position = Vector2(130, 240)
 position = Vector2(130, 240)
 
 [node name="Bush" parent="Destructibles" index="0" unique_id=706351147 instance=ExtResource("3_b4rbh")]
-material = SubResource("ShaderMaterial_4mp4e")
+material = SubResource("ShaderMaterial_fhmho")
 position = Vector2(-20, -150)
 
 [node name="AnimatedSprite2D" parent="Destructibles/Bush" index="0" unique_id=177856894]
 flip_h = true
 
 [node name="Bush2" parent="Destructibles" index="1" unique_id=1832187617 instance=ExtResource("3_b4rbh")]
-material = SubResource("ShaderMaterial_vbqja")
+material = SubResource("ShaderMaterial_4mp4e")
 position = Vector2(-12, -150)
 
 [node name="Bush3" parent="Destructibles" index="2" unique_id=1387890453 instance=ExtResource("3_b4rbh")]
-material = SubResource("ShaderMaterial_is13u")
+material = SubResource("ShaderMaterial_vbqja")
 position = Vector2(11, -150)
 
 [node name="Bush4" parent="Destructibles" index="3" unique_id=1483881141 instance=ExtResource("3_b4rbh")]
-material = SubResource("ShaderMaterial_q5krc")
+material = SubResource("ShaderMaterial_is13u")
 position = Vector2(4, -150)
 
 [node name="AnimatedSprite2D" parent="Destructibles/Bush4" index="0" unique_id=177856894]
@@ -358,6 +358,7 @@ exit_id = 3
 target_room_path = "uid://dnqh43xyrsipk"
 
 [node name="CollisionShape2D" parent="RoomExits/RoomExit3" index="0" unique_id=519681351]
+position = Vector2(-2, 0)
 shape = SubResource("RectangleShape2D_vmvar")
 
 [node name="Doors" parent="." index="20" unique_id=1649377259]
