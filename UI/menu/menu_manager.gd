@@ -14,7 +14,7 @@ extends Control
 @onready var main_menu: VBoxContainer = $MainMenu
 @onready var settings_menu: VBoxContainer = $SettingsMenu
 @onready var quit_game_menu: VBoxContainer = $QuitGameMenu
-@onready var language_menu: VBoxContainer = $LanguageMenu
+@onready var display_menu: VBoxContainer = $DisplayMenu
 @onready var controls_menu: VBoxContainer = $ControlsMenu
 @onready var audio_menu: VBoxContainer = $AudioMenu
 @onready var gameplay_menu: VBoxContainer = $GameplayMenu
@@ -40,7 +40,7 @@ func _ready() -> void:
 	main_menu.settings_requested.connect(func(): show_menu(settings_menu))
 	main_menu.quit_game_requested.connect(func(): show_menu(quit_game_menu))
 	pause_menu.settings_requested.connect(func(): show_menu(settings_menu))
-	settings_menu.display_requested.connect(func(): show_menu(language_menu))
+	settings_menu.display_requested.connect(func(): show_menu(display_menu))
 	settings_menu.controls_requested.connect(func(): show_menu(controls_menu))
 	settings_menu.audio_requested.connect(func(): show_menu(audio_menu))
 	settings_menu.gameplay_requested.connect(func(): show_menu(gameplay_menu))
@@ -58,7 +58,7 @@ func _ready() -> void:
 	controls_menu.back_requested.connect(_go_back)
 	settings_menu.back_requested.connect(_go_back)
 	audio_menu.back_requested.connect(_go_back)
-	language_menu.back_requested.connect(_go_back)
+	display_menu.back_requested.connect(_go_back)
 	gameplay_menu.back_requested.connect(_go_back)
 	save_slot_menu.back_requested.connect(_go_back)
 	save_slot_menu.slot_requested.connect(_on_save_slot_selected)

@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://btuk00pgtok8l" path="res://UI/menu/confirm_quit_menu.gd" id="13_p5jt0"]
 [ext_resource type="Texture2D" uid="uid://ea4lteriu2vh" path="res://UI/menu/elements/right_button_pressed.png" id="14_k4v6g"]
 [ext_resource type="Texture2D" uid="uid://hxnsxp8iaq72" path="res://UI/menu/elements/menu_slider_grabber_highlighted.png" id="21_gu7fk"]
+[ext_resource type="Script" uid="uid://cpb2ubjp70xit" path="res://UI/menu/display_menu.gd" id="23_gu7fk"]
 [ext_resource type="PackedScene" uid="uid://bca0uu3m7ybh7" path="res://UI/menu/input_binding_scenes/controller_map_scene.tscn" id="24_qkdny"]
 [ext_resource type="PackedScene" uid="uid://mwwxhcmjthyv" path="res://UI/menu/input_binding_scenes/keyboard_map_scene.tscn" id="25_6yjuc"]
 [ext_resource type="Script" uid="uid://jgko5ftho53e" path="res://UI/menu/quit_game_menu.gd" id="27_gu7fk"]
@@ -427,6 +428,46 @@ theme = ExtResource("5_k4v6g")
 text = "MENU_RESET_DEFAULTS"
 
 [node name="DoneButton" type="Button" parent="GameplayMenu" unique_id=783345227]
+layout_mode = 2
+theme = ExtResource("5_k4v6g")
+text = "MENU_DONE"
+
+[node name="DisplayMenu" type="VBoxContainer" parent="." unique_id=1338721243]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+script = ExtResource("23_gu7fk")
+reset_sound = ExtResource("12_gfgov")
+
+[node name="FullscreenButton" type="Button" parent="DisplayMenu" unique_id=68612801]
+layout_mode = 2
+theme = ExtResource("5_k4v6g")
+text = "MENU_FULLSCREEN"
+
+[node name="VSyncButton" type="Button" parent="DisplayMenu" unique_id=2014262738]
+layout_mode = 2
+theme = ExtResource("5_k4v6g")
+text = "MENU_VSYNC"
+
+[node name="FPSButton" type="Button" parent="DisplayMenu" unique_id=2016402248]
+layout_mode = 2
+theme = ExtResource("5_k4v6g")
+text = "MENU_FPS"
+
+[node name="Spacer" type="Control" parent="DisplayMenu" unique_id=1825899572]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="ResetDefaultsButton" type="Button" parent="DisplayMenu" unique_id=1940034512]
+layout_mode = 2
+theme = ExtResource("5_k4v6g")
+text = "MENU_RESET_DEFAULTS"
+
+[node name="DoneButton" type="Button" parent="DisplayMenu" unique_id=924113064]
 layout_mode = 2
 theme = ExtResource("5_k4v6g")
 text = "MENU_DONE"

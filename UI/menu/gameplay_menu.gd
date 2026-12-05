@@ -46,8 +46,8 @@ func _load_initial_state() -> void:
 	var settings: Dictionary = SaveManager.SETTINGS_DATA
 	if settings.has("Screenshake"):
 		_screenshake_index = 0 if bool(settings["Screenshake"]) else 1
-	if settings.has("Vibrate"):
-		_rumble_index = 0 if bool(settings["Vibrate"]) else 1
+	if settings.has("Vibration"):
+		_rumble_index = 0 if bool(settings["Vibration"]) else 1
 	if settings.has("Language"):
 		var saved_lang := str(settings["Language"])
 		var idx := LANGUAGE_LOCALES.find(saved_lang)
@@ -79,9 +79,11 @@ func _apply_language(index: int, emit_change: bool) -> void:
 	TranslationServer.set_locale(locale)
 
 	if has_node("/root/SaveManager"):
-		SaveManager.SETTINGS_DATA["Language"] = locale
+		if emit_change:
+			SaveManager.update_setting("Language", locale)
+		else:
+			SaveManager.SETTINGS_DATA["Language"] = locale
 
-	# Refresh labels after switching locale so active buttons match the new language
 	language_button.text = tr("MENU_LOCALE")
 	screenshake_button.text = tr(SCREENSHAKE_OPTIONS[_screenshake_index])
 	rumble_button.text = tr(RUMBLE_OPTIONS[_rumble_index])
@@ -112,7 +114,9 @@ func _apply_screenshake(index: int, emit_change: bool) -> void:
 	var is_on := (_screenshake_index == 0)
 	var label_key := SCREENSHAKE_OPTIONS[_screenshake_index]
 
-	if has_node("/root/SaveManager"):
+	if emit_change:
+		SaveManager.update_setting("Screenshake", is_on)
+	else:
 		SaveManager.SETTINGS_DATA["Screenshake"] = is_on
 
 	screenshake_button.text = tr(label_key)
@@ -143,8 +147,10 @@ func _apply_rumble(index: int, emit_change: bool) -> void:
 	var is_on := (_rumble_index == 0)
 	var label_key := RUMBLE_OPTIONS[_rumble_index]
 
-	if has_node("/root/SaveManager"):
-		SaveManager.SETTINGS_DATA["Vibrate"] = is_on
+	if emit_change:
+		SaveManager.update_setting("Vibration", is_on)
+	else:
+		SaveManager.SETTINGS_DATA["Vibration"] = is_on
 
 	rumble_button.text = tr(label_key)
 
@@ -152,10 +158,10 @@ func _apply_rumble(index: int, emit_change: bool) -> void:
 		option_changed.emit("Rumble", _rumble_index, label_key)
 
 func _on_reset_defaults_pressed() -> void:
+	AudioManager.play_sfx(reset_sound)
 	_apply_screenshake(0, true)
 	_apply_rumble(0, true)
 	reset_defaults_requested.emit()
-	AudioManager.play_sfx(reset_sound)
 
 func _on_back_requested() -> void:
 	back_requested.emit()

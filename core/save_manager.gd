@@ -21,6 +21,9 @@ var SETTINGS_DATA: Dictionary = {
 	"Battery Saver": true,
 	"Screenshake": true,
 	"Vibration": true,
+	"Fullscreen":"Fullscreen",
+	"VSync": true,
+	"FPS":60,
 	"Language": "en",
 	"Keybindings": {}
 }
@@ -49,6 +52,7 @@ func _ready() -> void:
 	_capture_default_input_mappings()
 	_load_settings()
 	_load_input_mappings()
+	_load_locale()
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	
 func _process(delta:float) -> void:
@@ -68,6 +72,12 @@ func _capture_default_input_mappings() -> void:
 			cloned_events.append(event.duplicate())
 		default_keybindings[action] = cloned_events
 
+func _load_locale() -> void:
+	var saved_locale: String = str(SETTINGS_DATA.get("Language", "en"))
+	if saved_locale.is_empty():
+		saved_locale = "en"
+	TranslationServer.set_locale(saved_locale)
+	
 func reset_input_mappings_to_default() -> void:
 	for action in default_keybindings:
 		if not InputMap.has_action(action):
