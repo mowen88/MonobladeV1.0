@@ -25,7 +25,6 @@
 [ext_resource type="Script" uid="uid://btuk00pgtok8l" path="res://UI/menu/confirm_quit_menu.gd" id="13_p5jt0"]
 [ext_resource type="Texture2D" uid="uid://ea4lteriu2vh" path="res://UI/menu/elements/right_button_pressed.png" id="14_k4v6g"]
 [ext_resource type="Texture2D" uid="uid://hxnsxp8iaq72" path="res://UI/menu/elements/menu_slider_grabber_highlighted.png" id="21_gu7fk"]
-[ext_resource type="PackedScene" uid="uid://4pkurv04jj71" path="res://UI/menu/GameplayRowScene.tscn" id="22_11jsw"]
 [ext_resource type="PackedScene" uid="uid://bca0uu3m7ybh7" path="res://UI/menu/input_binding_scenes/controller_map_scene.tscn" id="24_qkdny"]
 [ext_resource type="PackedScene" uid="uid://mwwxhcmjthyv" path="res://UI/menu/input_binding_scenes/keyboard_map_scene.tscn" id="25_6yjuc"]
 [ext_resource type="Script" uid="uid://jgko5ftho53e" path="res://UI/menu/quit_game_menu.gd" id="27_gu7fk"]
@@ -401,15 +400,22 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 2
 script = ExtResource("8_8rfxe")
+reset_sound = ExtResource("12_gfgov")
 
-[node name="LanguageRowScene" parent="GameplayMenu" unique_id=891974801 instance=ExtResource("22_11jsw")]
+[node name="LanguageButton" type="Button" parent="GameplayMenu" unique_id=496869547]
 layout_mode = 2
+theme = ExtResource("5_k4v6g")
+text = "MENU_LANGUAGE"
 
-[node name="ScreenshakeRowScene" parent="GameplayMenu" unique_id=718903748 instance=ExtResource("22_11jsw")]
+[node name="ScreenshakeButton" type="Button" parent="GameplayMenu" unique_id=1582389452]
 layout_mode = 2
+theme = ExtResource("5_k4v6g")
+text = "MENU_SCREENSHAKE"
 
-[node name="RumbleRowScene" parent="GameplayMenu" unique_id=1337273152 instance=ExtResource("22_11jsw")]
+[node name="RumbleButton" type="Button" parent="GameplayMenu" unique_id=1135232151]
 layout_mode = 2
+theme = ExtResource("5_k4v6g")
+text = "MENU_VIBRATION"
 
 [node name="Spacer" type="Control" parent="GameplayMenu" unique_id=1927151989]
 custom_minimum_size = Vector2(0, 2)

@@ -1,99 +1,161 @@
 extends VBoxContainer
 
+@export var reset_sound: AudioStream
+
 signal back_requested
 signal reset_defaults_requested
 signal option_changed(option_key: String, index: int, value: String)
 
-@onready var language_row_scene: HBoxContainer = $LanguageRowScene
-@onready var rumble_row_scene: HBoxContainer = $RumbleRowScene
-@onready var screenshake_row_scene: HBoxContainer = $ScreenshakeRowScene
+@onready var language_button: Button = $LanguageButton
+@onready var rumble_button: Button = $RumbleButton
+@onready var screenshake_button: Button = $ScreenshakeButton
 @onready var reset_defaults_button: Button = $ResetDefaultsButton
 @onready var done_button: Button = $DoneButton
 
-@onready var _row_map: Dictionary = {
-	"Language": language_row_scene,
-	"Screenshake": screenshake_row_scene,
-	"Rumble": rumble_row_scene,
-}
+const LANGUAGE_LOCALES: Array[String] = ["en", "pl", "fr", "es", "de"]
+const SCREENSHAKE_OPTIONS: Array[String] = ["MENU_SCREENSHAKE_ON", "MENU_SCREENSHAKE_OFF"]
+const RUMBLE_OPTIONS: Array[String] = ["MENU_RUMBLE_ON", "MENU_RUMBLE_OFF"]
 
-const ROW_OPTIONS: Dictionary = {
-	"Language": ["English Language", "Polish Language", "French Language", "Spanish Language", "German Language"],
-	"Screenshake": ["Screenshake On", "Screenshake Off"],
-	"Rumble": ["Rumble On", "Rumble Off"],
-}
-
-var _row_indices: Dictionary = {
-	"Language": 0,
-	"Screenshake": 0,
-	"Rumble": 0,
-}
+var _language_index: int = 0
+var _screenshake_index: int = 0
+var _rumble_index: int = 0
 
 func _ready() -> void:
-	for option_key in ROW_OPTIONS.keys():
-		_wire_row_arrows(option_key, _row_map.get(option_key))
-		_apply_option_index(option_key, int(_row_indices.get(option_key, 0)), false)
+	_load_initial_state()
 
-	if reset_defaults_button:
-		reset_defaults_button.pressed.connect(_on_reset_defaults_pressed)
-	if done_button:
-		done_button.pressed.connect(_on_back_requested)
+	language_button.pressed.connect(_on_language_pressed)
+	language_button.gui_input.connect(_on_language_gui_input)
 
-func _wire_row_arrows(option_key: String, row: Node) -> void:
-	if not row:
-		return
-		
-	var left_btn := row.get_node_or_null("LeftButton") as BaseButton
-	var right_btn := row.get_node_or_null("RightButton") as BaseButton
+	screenshake_button.pressed.connect(_on_screenshake_pressed)
+	screenshake_button.gui_input.connect(_on_screenshake_gui_input)
 
-	left_btn.pressed.connect(_step_row_option.bind(option_key, -1))
-	right_btn.pressed.connect(_step_row_option.bind(option_key, 1))
+	rumble_button.pressed.connect(_on_rumble_pressed)
+	rumble_button.gui_input.connect(_on_rumble_gui_input)
 
-func _step_row_option(option_key: String, delta: int) -> void:
-	var options: Array = ROW_OPTIONS.get(option_key, [])
-	if options.is_empty():
+	reset_defaults_button.pressed.connect(_on_reset_defaults_pressed)
+	done_button.pressed.connect(_on_back_requested)
+
+	_apply_language(_language_index, false)
+	_apply_screenshake(_screenshake_index, false)
+	_apply_rumble(_rumble_index, false)
+
+func _load_initial_state() -> void:
+	if not has_node("/root/SaveManager"):
 		return
 
-	var current_idx: int = int(_row_indices.get(option_key, 0))
-	var next_idx := posmod(current_idx + delta, options.size())
-	_apply_option_index(option_key, next_idx, true)
+	var settings: Dictionary = SaveManager.SETTINGS_DATA
+	if settings.has("Screenshake"):
+		_screenshake_index = 0 if bool(settings["Screenshake"]) else 1
+	if settings.has("Vibrate"):
+		_rumble_index = 0 if bool(settings["Vibrate"]) else 1
+	if settings.has("Language"):
+		var saved_lang := str(settings["Language"])
+		var idx := LANGUAGE_LOCALES.find(saved_lang)
+		if idx != -1:
+			_language_index = idx
 
-func _apply_option_index(option_key: String, index: int, emit_change: bool = true) -> void:
-	var options: Array = ROW_OPTIONS.get(option_key, [])
-	if options.is_empty():
-		return
+# --- Language ---
 
-	var wrapped_idx := posmod(index, options.size())
-	_row_indices[option_key] = wrapped_idx
+func _on_language_pressed() -> void:
+	AudioManager.play_sfx(reset_sound)
+	_toggle_language(1)
 
-	var option_value := str(options[wrapped_idx])
-	var row: Node = _row_map.get(option_key)
-	set_row_label_text(row, tr(option_value))
+func _on_language_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_left"):
+		_toggle_language(-1)
+		accept_event()
+	elif event.is_action_pressed("ui_right"):
+		_toggle_language(1)
+		accept_event()
+
+func _toggle_language(delta: int) -> void:
+	_language_index = posmod(_language_index + delta, LANGUAGE_LOCALES.size())
+	_apply_language(_language_index, true)
+
+func _apply_language(index: int, emit_change: bool) -> void:
+	_language_index = posmod(index, LANGUAGE_LOCALES.size())
+	var locale := LANGUAGE_LOCALES[_language_index]
+
+	TranslationServer.set_locale(locale)
+
+	if has_node("/root/SaveManager"):
+		SaveManager.SETTINGS_DATA["Language"] = locale
+
+	# Refresh labels after switching locale so active buttons match the new language
+	language_button.text = tr("MENU_LOCALE")
+	screenshake_button.text = tr(SCREENSHAKE_OPTIONS[_screenshake_index])
+	rumble_button.text = tr(RUMBLE_OPTIONS[_rumble_index])
 
 	if emit_change:
-		option_changed.emit(option_key, wrapped_idx, option_value)
+		option_changed.emit("Language", _language_index, locale)
 
-func set_row_option_index(option_key: String, index: int, emit_change: bool = false) -> void:
-	_apply_option_index(option_key, index, emit_change)
+# --- Screenshake ---
 
-func get_row_option_index(option_key: String) -> int:
-	return int(_row_indices.get(option_key, 0))
+func _on_screenshake_pressed() -> void:
+	AudioManager.play_sfx(reset_sound)
+	_toggle_screenshake(1)
 
-func set_row_label_text(row: Node, text: String) -> void:
-	if not row:
-		return
-	for child in row.get_children():
-		if child is Label:
-			child.text = text
-			return
+func _on_screenshake_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_left"):
+		_toggle_screenshake(-1)
+		accept_event()
+	elif event.is_action_pressed("ui_right"):
+		_toggle_screenshake(1)
+		accept_event()
+
+func _toggle_screenshake(delta: int) -> void:
+	_screenshake_index = posmod(_screenshake_index + delta, SCREENSHAKE_OPTIONS.size())
+	_apply_screenshake(_screenshake_index, true)
+
+func _apply_screenshake(index: int, emit_change: bool) -> void:
+	_screenshake_index = posmod(index, SCREENSHAKE_OPTIONS.size())
+	var is_on := (_screenshake_index == 0)
+	var label_key := SCREENSHAKE_OPTIONS[_screenshake_index]
+
+	if has_node("/root/SaveManager"):
+		SaveManager.SETTINGS_DATA["Screenshake"] = is_on
+
+	screenshake_button.text = tr(label_key)
+
+	if emit_change:
+		option_changed.emit("Screenshake", _screenshake_index, label_key)
+
+# --- Rumble ---
+
+func _on_rumble_pressed() -> void:
+	AudioManager.play_sfx(reset_sound)
+	_toggle_rumble(1)
+
+func _on_rumble_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_left"):
+		_toggle_rumble(-1)
+		accept_event()
+	elif event.is_action_pressed("ui_right"):
+		_toggle_rumble(1)
+		accept_event()
+
+func _toggle_rumble(delta: int) -> void:
+	_rumble_index = posmod(_rumble_index + delta, RUMBLE_OPTIONS.size())
+	_apply_rumble(_rumble_index, true)
+
+func _apply_rumble(index: int, emit_change: bool) -> void:
+	_rumble_index = posmod(index, RUMBLE_OPTIONS.size())
+	var is_on := (_rumble_index == 0)
+	var label_key := RUMBLE_OPTIONS[_rumble_index]
+
+	if has_node("/root/SaveManager"):
+		SaveManager.SETTINGS_DATA["Vibrate"] = is_on
+
+	rumble_button.text = tr(label_key)
+
+	if emit_change:
+		option_changed.emit("Rumble", _rumble_index, label_key)
 
 func _on_reset_defaults_pressed() -> void:
-	for option_key in ROW_OPTIONS.keys():
-		# Skip resetting language
-		if option_key == "Language":
-			continue
-		_apply_option_index(option_key, 0, true)
-		
+	_apply_screenshake(0, true)
+	_apply_rumble(0, true)
 	reset_defaults_requested.emit()
+	AudioManager.play_sfx(reset_sound)
 
 func _on_back_requested() -> void:
 	back_requested.emit()
