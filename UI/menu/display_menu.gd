@@ -90,9 +90,11 @@ func _on_fullscreen_pressed() -> void:
 
 func _on_fullscreen_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_fullscreen(-1)
 		accept_event()
 	elif event.is_action_pressed("ui_right"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_fullscreen(1)
 		accept_event()
 
@@ -134,9 +136,11 @@ func _on_v_sync_pressed() -> void:
 
 func _on_v_sync_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_v_sync(-1)
 		accept_event()
 	elif event.is_action_pressed("ui_right"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_v_sync(1)
 		accept_event()
 
@@ -174,9 +178,11 @@ func _on_fps_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left"):
 		_toggle_fps(-1)
 		accept_event()
+		AudioManager.play_sfx(reset_sound)
 	elif event.is_action_pressed("ui_right"):
 		_toggle_fps(1)
 		accept_event()
+		AudioManager.play_sfx(reset_sound)
 
 func _toggle_fps(delta: int) -> void:
 	_fps_index = posmod(_fps_index + delta, FPS_OPTIONS.size())

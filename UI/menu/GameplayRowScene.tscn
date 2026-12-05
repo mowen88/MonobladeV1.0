@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://4pkurv04jj71"]
+[gd_scene format=3 uid="uid://u7vkgu4rafdk"]
 
 [ext_resource type="Texture2D" uid="uid://bvscnqptjwx23" path="res://UI/menu/elements/left_button.png" id="1_ettjm"]
 [ext_resource type="Texture2D" uid="uid://dvccfw28axhfx" path="res://UI/menu/elements/left_button_pressed.png" id="2_vek0l"]

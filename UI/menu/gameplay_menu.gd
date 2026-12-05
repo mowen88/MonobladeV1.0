@@ -62,9 +62,11 @@ func _on_language_pressed() -> void:
 
 func _on_language_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_language(-1)
 		accept_event()
 	elif event.is_action_pressed("ui_right"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_language(1)
 		accept_event()
 
@@ -99,9 +101,11 @@ func _on_screenshake_pressed() -> void:
 
 func _on_screenshake_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_screenshake(-1)
 		accept_event()
 	elif event.is_action_pressed("ui_right"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_screenshake(1)
 		accept_event()
 
@@ -132,9 +136,11 @@ func _on_rumble_pressed() -> void:
 
 func _on_rumble_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_rumble(-1)
 		accept_event()
 	elif event.is_action_pressed("ui_right"):
+		AudioManager.play_sfx(reset_sound)
 		_toggle_rumble(1)
 		accept_event()
 

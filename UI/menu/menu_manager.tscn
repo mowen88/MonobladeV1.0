@@ -16,14 +16,9 @@
 [ext_resource type="Script" uid="uid://bgd3warh1tolb" path="res://UI/menu/gameplay_menu.gd" id="8_8rfxe"]
 [ext_resource type="Texture2D" uid="uid://8pexywng1rk8" path="res://UI/menu/elements/clear_slot.png" id="8_c7ge0"]
 [ext_resource type="Script" uid="uid://b2h3fp6fcnfm4" path="res://UI/menu/confirm_delete_menu.gd" id="9_1r30s"]
-[ext_resource type="Script" uid="uid://c02onk25ixyal" path="res://UI/menu/language_menu.gd" id="10_665ki"]
 [ext_resource type="Script" uid="uid://dmohb1ge6bkba" path="res://UI/menu/controls_menu.gd" id="11_11jsw"]
-[ext_resource type="Texture2D" uid="uid://bvscnqptjwx23" path="res://UI/menu/elements/left_button.png" id="11_svwst"]
 [ext_resource type="AudioStream" uid="uid://citx3e07qf0e3" path="res://UI/menu/audio/short_button_sound.wav" id="12_gfgov"]
-[ext_resource type="Texture2D" uid="uid://dvccfw28axhfx" path="res://UI/menu/elements/left_button_pressed.png" id="12_qkdny"]
-[ext_resource type="Texture2D" uid="uid://cro0vswc6lfda" path="res://UI/menu/elements/right_button.png" id="13_6yjuc"]
 [ext_resource type="Script" uid="uid://btuk00pgtok8l" path="res://UI/menu/confirm_quit_menu.gd" id="13_p5jt0"]
-[ext_resource type="Texture2D" uid="uid://ea4lteriu2vh" path="res://UI/menu/elements/right_button_pressed.png" id="14_k4v6g"]
 [ext_resource type="Texture2D" uid="uid://hxnsxp8iaq72" path="res://UI/menu/elements/menu_slider_grabber_highlighted.png" id="21_gu7fk"]
 [ext_resource type="Script" uid="uid://cpb2ubjp70xit" path="res://UI/menu/display_menu.gd" id="23_gu7fk"]
 [ext_resource type="PackedScene" uid="uid://bca0uu3m7ybh7" path="res://UI/menu/input_binding_scenes/controller_map_scene.tscn" id="24_qkdny"]
@@ -267,47 +262,6 @@ flat = true
 [node name="ControllerMapScene" parent="ControlsMenu" unique_id=1934492885 instance=ExtResource("24_qkdny")]
 
 [node name="KeyboardMapScene" parent="ControlsMenu" unique_id=2008971764 instance=ExtResource("25_6yjuc")]
-
-[node name="LanguageMenu" type="VBoxContainer" parent="." unique_id=374792560]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -41.5
-offset_right = 41.5
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("5_k4v6g")
-theme_override_constants/separation = 4
-script = ExtResource("10_665ki")
-switch_sound = ExtResource("12_gfgov")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="LanguageMenu" unique_id=1960273318]
-layout_mode = 2
-alignment = 1
-
-[node name="LeftButton" type="TextureButton" parent="LanguageMenu/HBoxContainer" unique_id=145930484]
-layout_mode = 2
-texture_normal = ExtResource("11_svwst")
-texture_pressed = ExtResource("12_qkdny")
-texture_hover = ExtResource("12_qkdny")
-texture_focused = ExtResource("12_qkdny")
-
-[node name="LanguageLabel" type="Label" parent="LanguageMenu/HBoxContainer" unique_id=902715544]
-layout_mode = 2
-
-[node name="RightButton" type="TextureButton" parent="LanguageMenu/HBoxContainer" unique_id=1589157322]
-layout_mode = 2
-texture_normal = ExtResource("13_6yjuc")
-texture_pressed = ExtResource("14_k4v6g")
-texture_hover = ExtResource("14_k4v6g")
-texture_focused = ExtResource("14_k4v6g")
-
-[node name="BackButton" type="Button" parent="LanguageMenu" unique_id=99627750]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-text = "MENU_CONFIRM"
-flat = true
 
 [node name="AudioMenu" type="VBoxContainer" parent="." unique_id=740390464]
 layout_mode = 1
